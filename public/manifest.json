@@ -1,6 +1,6 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Sean-Robert Portfolio",
+  "name": "Sean-Robert Ntonya - Software Engineer Portfolio",
   "icons": [
     {
       "src": "favicon.ico",
@@ -20,6 +20,7 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#32cd32",
+  "background_color": "#0a1a0a",
+  "description": "Portfolio website of Sean-Robert Ntonya, Software Engineer specializing in Cloud Technologies, IoT Engineering, and Full-Stack Development."
 }

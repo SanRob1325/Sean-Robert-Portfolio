@@ -9,9 +9,8 @@ const Portfolio = () => {
   const imageRef = useRef(null);
 
   useEffect(() => {
-
     // Check for reduced motion preference 
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce');
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     setPrefersReducedMotion(mediaQuery.matches);
 
     const handleScroll = () => {
@@ -69,35 +68,54 @@ const Portfolio = () => {
     };
   }, []);
 
-  // Tech icons mapping
+  // Tech icons with real logos from CDN
   const techIcons = {
-    'Python': '🐍',
-    'Java': '☕',
-    'JavaScript': '🟨',
-    'TypeScript': '🔷',
-    'Go': '🐹',
-    'Ruby': '💎',
-    'C++': '⚡',
-    'C#': '🔷',
-    'React': '⚛️',
-    'React Native': '📱',
-    'jQuery': '💙',
-    'HTML5': '🌐',
-    'CSS3': '🎨',
-    'Django': '🎸',
-    'Flask': '🌶️',
-    'Spring Boot': '🍃',
-    'Node.js': '🟢',
-    'Express.js': '🚂',
-    'AWS': '☁️',
-    'Azure': '☁️',
-    'Docker': '🐳',
-    'Kubernetes': '☸️',
-    'MySQL': '🐬',
-    'PostgreSQL': '🐘',
-    'MongoDB': '🍃',
-    'Redis': '📦',
-    'Neo4j': '🔗',
+    // Programming Languages
+    'Python': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
+    'Java': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg',
+    'JavaScript': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg',
+    'TypeScript': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
+    'Go': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg',
+    'Ruby': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ruby/ruby-original.svg',
+    'C++': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg',
+    'C#': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg',
+    
+    // Frontend Technologies
+    'React': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+    'React Native': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+    'jQuery': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jquery/jquery-original.svg',
+    'HTML5': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg',
+    'CSS3': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg',
+    
+    // Backend Frameworks
+    'Django': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg',
+    'Flask': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg',
+    'Spring Boot': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg',
+    'Node.js': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
+    'Express.js': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg',
+    
+    // Cloud & Infrastructure
+    'AWS': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg',
+    'Azure': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg',
+    'Docker': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
+    'Kubernetes': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg',
+    'Terraform': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg',
+    
+    // Databases
+    'MySQL': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg',
+    'PostgreSQL': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
+    'MongoDB': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg',
+    'Redis': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg',
+    'Neo4j': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/neo4j/neo4j-original.svg',
+    
+    // DevOps & Tools
+    'Jenkins': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg',
+    'Git/GitHub': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
+    'GraphQL': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg',
+    'Jira': 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg',
+    
+    // Fallback emojis for technologies without available icons
+    'Ruby on Rails': '💎',
     'DynamoDB': '⚡',
     'Elasticsearch': '🔍',
     'Machine Learning': '🤖',
@@ -106,14 +124,10 @@ const Portfolio = () => {
     'AR/VR': '🥽',
     'Raspberry Pi': '🍓',
     'IoT Architecture': '🌐',
-    'Jenkins': '👷',
-    'Git/GitHub': '🐙',
     'Agile/SCRUM': '🏃‍♂️',
     'RESTful APIs': '🔌',
-    'GraphQL': '📊',
     'gRPC': '⚡',
     'WebAssembly': '🔧',
-    'Terraform': '🏗️',
     'CloudFormation': '📋',
     'Microservices': '🧩',
     'Load Balancing': '⚖️',
@@ -139,7 +153,6 @@ const Portfolio = () => {
     'Performance Optimization': '⚡',
     'Security Best Practices': '🔒',
     'TDD/BDD': '🎯',
-    'Jira': '📋',
     'Technical Documentation': '📝',
     'Mentoring': '👨‍🏫',
     'Team Collaboration': '🤝',
@@ -148,7 +161,26 @@ const Portfolio = () => {
     'Progressive Web Apps': '📲',
     'UI/UX Design': '🎨',
     'CI/CD': '🔄',
-    'DataDog': '🐕'
+    'DataDog': '🐕',
+    'AWS Lambda': '⚡',
+    'AWS IoT Core': '🌐',
+    'AWS Bedrock AI': '🪨',
+    'AWS DynamoDB': '⚡',
+    'AWS Cognito': '🔐',
+    'AWS SNS': '📢',
+    'AWS SES': '📧',
+    'AWS S3': '☁️',
+    'Amazon SageMaker': '🤖',
+    'Amazon RDS': '🗄️',
+    'Amazon Translate': '🌍',
+    'Amazon Comprehend': '📝',
+    'AWS Amplify': '⚡',
+    'Amazon Rekognition': '👁️',
+    'AWS EC2': '☁️',
+    'AWS CloudFront': '🌐',
+    'AWS Elastic Beanstalk': '🌱',
+    'AWS API Gateway': '🚪',
+    'ViroReact': '🥽'
   };
 
   return (
@@ -557,8 +589,6 @@ const Portfolio = () => {
           border: 4px solid transparent;
           background: linear-gradient(135deg, #32cd32, #ffd700, #32cd32, #ffd700) border-box;
           background-size: 400% 400%;
-          -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-          -webkit-mask-composite: exclude;
           transition: all 0.3s ease;
         }
 
@@ -603,8 +633,6 @@ const Portfolio = () => {
           border-radius: 50%;
           background: linear-gradient(45deg, #32cd32, #ffd700, #32cd32, #ffd700, #32cd32) border-box;
           background-size: 400% 400%;
-          -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-          -webkit-mask-composite: exclude;
           animation: 
             ring-rotate 8s linear infinite,
             ring-pulse 4s ease-in-out infinite,
@@ -649,17 +677,6 @@ const Portfolio = () => {
           -webkit-text-fill-color: transparent;
           background-clip: text;
           position: relative;
-        }
-
-        @keyframes title-emerge {
-          from {
-            opacity: 0;
-            transform: translateY(50px) scale(0.8) rotateX(20deg);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0) scale(1) rotateX(0);
-          }
         }
 
         .section-title::after {
@@ -893,6 +910,14 @@ const Portfolio = () => {
         }
 
         .tech-icon {
+          width: 1.2rem;
+          height: 1.2rem;
+          animation: icon-dance 2s ease-in-out infinite;
+          filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
+          object-fit: contain;
+        }
+
+        .tech-icon-emoji {
           font-size: 1.2rem;
           animation: icon-dance 2s ease-in-out infinite;
           filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5));
@@ -1349,10 +1374,10 @@ const Portfolio = () => {
             contact-glow 8s ease-in-out infinite;
           position: relative;
           overflow: hidden;
-          transform-style: preserve-3d
+          transform-style: preserve-3d;
         }
 
-        @keyframes contact-float-3d {
+        @keyframes contact-float {
           0%, 100% { 
             transform: 
               translateY(0) 
@@ -1369,16 +1394,16 @@ const Portfolio = () => {
               rotateX(2deg)
               rotateY(1deg) 
               scale(1.02)
-              translateZ(0);
+              translateZ(20px);
           }
           66% { 
             transform: 
               translateY(5px) 
               rotate(-1deg) 
               rotateX(-1deg)
-              rotate(-1deg)
+              rotateY(-1deg)
               scale(1.01)
-              translateZ(1.01);
+              translateZ(10px);
           }
         }
 
@@ -1401,11 +1426,12 @@ const Portfolio = () => {
           background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
           opacity: 0;
           transition: opacity 0.4s ease;
-          animation: contact-ripple-3d 4s ease-in-out infinite;
+          animation: contact-ripple 4s ease-in-out infinite;
           transform-style: preserve-3d;
+          pointer-events: none;
         }
 
-        @keyframes contact-ripple-3d {
+        @keyframes contact-ripple {
           0%, 100% { 
             transform: scale(1) rotate(0deg);
             opacity: 0;
@@ -1425,7 +1451,7 @@ const Portfolio = () => {
             translateY(-25px) 
             scale(1.08) 
             rotateY(15deg) 
-            rotateX(10deg);
+            rotateX(10deg)
             translateZ(40px);
           box-shadow: 
             0 40px 80px rgba(50, 205, 50, 0.3),
@@ -1442,6 +1468,7 @@ const Portfolio = () => {
             icon-bounce 3s ease-in-out infinite;
           text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
           filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+          pointer-events: none;
         }
 
         @keyframes icon-spin {
@@ -1476,6 +1503,7 @@ const Portfolio = () => {
           margin-bottom: 1rem;
           font-size: 1.4rem;
           animation: contact-title-glow 3s ease-in-out infinite alternate;
+          pointer-events: none;
         }
 
         @keyframes contact-title-glow {
@@ -1506,7 +1534,6 @@ const Portfolio = () => {
           outline-offset: 2px;
         }
 
-        /* layering */
         .contact-item a:active {
           transform: scale(1.05) translateY(-1px);
         }
@@ -1670,7 +1697,7 @@ const Portfolio = () => {
             Sean-Robert Ntonya
           </h1>
           <div className="hero-subtitle">
-          Software Engineer | Cloud Engineer | IoT Engineer
+            Software Engineer | Cloud Engineer | IoT Engineer
           </div>
           <p className="hero-tagline">
             <span className="animated-text">Building</span>{' '}
@@ -1707,7 +1734,7 @@ const Portfolio = () => {
         <div className="about-content">
           <div className="profile-container" ref={imageRef}>
             <img
-              src="/SanRob1325/Sean-Robert-Portfolio/images/sean-profile.jpg"
+              src="/images/sean-profile.jpg"
               alt="Sean-Robert Ntonya"
               className="profile-image-photo"
             />
@@ -1789,21 +1816,42 @@ const Portfolio = () => {
               title: 'Project Management & Leadership',
               skills: ['Agile/SCRUM', 'Jira', 'Technical Documentation', 'Mentoring', 'Team Collaboration', 'Stakeholder Management'],
             },
-
           ].map((category, index) => (
             <div key={index} className="skill-card" style={{ animationDelay: `${index * 0.1}s` }}>
               <h3 className="skill-title">{category.title}</h3>
               <div className="skill-tags">
-                {category.skills.map((skill, skillIndex) => (
-                  <span
-                    key={skillIndex}
-                    className="skill-tag"
-                    style={{ animationDelay: `${skillIndex * 0.1}s` }}
-                  >
-                    <span className="tech-icon">{techIcons[skill] || '⚡'}</span>
-                    {skill}
-                  </span>
-                ))}
+                {category.skills.map((skill, skillIndex) => {
+                  const iconSrc = techIcons[skill];
+                  const isEmoji = typeof iconSrc === 'string' && iconSrc.length <= 2;
+                  
+                  return (
+                    <span
+                      key={skillIndex}
+                      className="skill-tag"
+                      style={{ animationDelay: `${skillIndex * 0.1}s` }}
+                    >
+                      {isEmoji ? (
+                        <span className="tech-icon-emoji">{iconSrc}</span>
+                      ) : (
+                        <img
+                          src={iconSrc}
+                          alt={`${skill} logo`}
+                          className="tech-icon"
+                          onError={(e) => {
+                            // Fallback to emoji if the logo fails to load
+                            const fallbackEmoji = '⚡';
+                            e.target.style.display = 'none';
+                            const emojiSpan = document.createElement('span');
+                            emojiSpan.className = 'tech-icon-emoji';
+                            emojiSpan.textContent = fallbackEmoji;
+                            e.target.parentNode.insertBefore(emojiSpan, e.target.nextSibling);
+                          }}
+                        />
+                      )}
+                      {skill}
+                    </span>
+                  );
+                })}
               </div>
             </div>
           ))}
@@ -1818,7 +1866,7 @@ const Portfolio = () => {
             <div className="project-content">
               <div className="project-logo">
                 <img
-                  src="/SanRob1325/Sean-Robert-Portfolio/images/ecodetect-logo.png"
+                  src="/images/ecodetect-logo.png"
                   alt="EcoDetect Logo"
                   className="project-logo-img"
                 />
@@ -1833,12 +1881,34 @@ const Portfolio = () => {
               </p>
               <div className="project-tech">
                 {['Flask', 'MongoDB', 'Python', 'AWS Lambda', 'AWS IoT Core', 'AWS Bedrock AI', 'Raspberry Pi', 'AWS DynamoDB', 'AWS Cognito', 'AWS SNS', 'AWS SES', 'AWS S3'].map(
-                  (tech, index) => (
-                    <span key={index} className="tech-tag" style={{ animationDelay: `${index * 0.1}s` }}>
-                      <span className="tech-icon">{techIcons[tech] || '⚡'}</span>
-                      {tech}
-                    </span>
-                  )
+                  (tech, index) => {
+                    const iconSrc = techIcons[tech] || '⚡';
+                    const isEmoji = typeof iconSrc === 'string' && iconSrc.length <= 2;
+                    
+                    return (
+                      <span key={index} className="tech-tag" style={{ animationDelay: `${index * 0.1}s` }}>
+                        {isEmoji ? (
+                          <span className="tech-icon-emoji">{iconSrc}</span>
+                        ) : (
+                          <img
+                            src={iconSrc}
+                            alt={`${tech} logo`}
+                            className="tech-icon"
+                            onError={(e) => {
+                              // Fallback to emoji if the logo fails to load
+                              const fallbackEmoji = '⚡';
+                              e.target.style.display = 'none';
+                              const emojiSpan = document.createElement('span');
+                              emojiSpan.className = 'tech-icon-emoji';
+                              emojiSpan.textContent = fallbackEmoji;
+                              e.target.parentNode.insertBefore(emojiSpan, e.target.nextSibling);
+                            }}
+                          />
+                        )}
+                        {tech}
+                      </span>
+                    );
+                  }
                 )}
               </div>
             </div>
@@ -1847,7 +1917,7 @@ const Portfolio = () => {
             <div className="project-content">
               <div className="project-logo">
                 <img
-                  src="/SanRob1325/Sean-Robert-Portfolio/images/toura-logo.png"
+                  src="/images/toura-logo.png"
                   alt="Toura Logo"
                   className="project-logo-img"
                 />
@@ -1860,12 +1930,34 @@ const Portfolio = () => {
                 freemium business models with premium AR content.
               </p>
               <div className="project-tech">
-                {['React Native', 'Java Spring Boot', 'Amazon SageMaker', 'Amazon RDS', 'Amazon Translate', 'Amazon Comprehend', 'AWS DynamoDB', 'Docker', 'AWS Amplify', 'Amazon Rekognition', 'Redis', 'AWS Lambda', 'AWS EC2', 'AWS S3', 'AWS CloudFront', 'AWS Cognito', 'AWS Elastic Beanstalk', 'AWS API Gateway', 'ARCore/ARKit', 'ViroReact'].map((tech, index) => (
-                  <span key={index} className="tech-tag" style={{ animationDelay: `${index * 0.1}s` }}>
-                    <span className="tech-icon">{techIcons[tech] || '⚡'}</span>
-                    {tech}
-                  </span>
-                ))}
+                {['React Native', 'Java Spring Boot', 'Amazon SageMaker', 'Amazon RDS', 'Amazon Translate', 'Amazon Comprehend', 'AWS DynamoDB', 'Docker', 'AWS Amplify', 'Amazon Rekognition', 'Redis', 'AWS Lambda', 'AWS EC2', 'AWS S3', 'AWS CloudFront', 'AWS Cognito', 'AWS Elastic Beanstalk', 'AWS API Gateway', 'ARCore/ARKit', 'ViroReact'].map((tech, index) => {
+                  const iconSrc = techIcons[tech] || '⚡';
+                  const isEmoji = typeof iconSrc === 'string' && iconSrc.length <= 2;
+                  
+                  return (
+                    <span key={index} className="tech-tag" style={{ animationDelay: `${index * 0.1}s` }}>
+                      {isEmoji ? (
+                        <span className="tech-icon-emoji">{iconSrc}</span>
+                      ) : (
+                        <img
+                          src={iconSrc}
+                          alt={`${tech} logo`}
+                          className="tech-icon"
+                          onError={(e) => {
+                            // Fallback to emoji if the logo fails to load
+                            const fallbackEmoji = '⚡';
+                            e.target.style.display = 'none';
+                            const emojiSpan = document.createElement('span');
+                            emojiSpan.className = 'tech-icon-emoji';
+                            emojiSpan.textContent = fallbackEmoji;
+                            e.target.parentNode.insertBefore(emojiSpan, e.target.nextSibling);
+                          }}
+                        />
+                      )}
+                      {tech}
+                    </span>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -1916,9 +2008,11 @@ const Portfolio = () => {
               href="mailto:seanrobertblitzntonya@gmail.com"
               aria-label="Send email to Sean-Robert"
               onClick={(e) => {
-                console.log('Email Clicked')
+                console.log('Email Clicked');
               }}
-              >seanrobertblitzntonya@gmail.com</a>
+            >
+              seanrobertblitzntonya@gmail.com
+            </a>
           </div>
           <div className="contact-item">
             <div className="contact-icon">💼</div>
@@ -1944,9 +2038,9 @@ const Portfolio = () => {
               rel="noopener noreferrer"
               aria-label="Visit My GitHub profile"
               onClick={(e) => {
-                console.log('GitHub clicked')
+                console.log('GitHub clicked');
               }}
-              >
+            >
               SanRob1325
             </a>
           </div>
@@ -1957,9 +2051,11 @@ const Portfolio = () => {
               href="tel:+353879684085"
               aria-label="Call My Number"
               onClick={(e) => {
-                console.log('Phone clicked')
+                console.log('Phone clicked');
               }}
-              >087 968 4085</a>
+            >
+              087 968 4085
+            </a>
           </div>
         </div>
       </section>
