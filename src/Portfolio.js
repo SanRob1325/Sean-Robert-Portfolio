@@ -2060,7 +2060,7 @@ const Portfolio = () => {
         <div className="about-content">
           <div className="profile-container" ref={imageRef}>
             <img
-              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face"
+              src="images/sean-profile.jpg"
               alt="Sean-Robert Ntonya"
               className="profile-image-photo"
             />
@@ -2192,7 +2192,7 @@ const Portfolio = () => {
             <div className="project-content">
               <div className="project-logo">
                 <img
-                  src="https://images.unsplash.com/photo-1569163139394-de4e5f43e4e3?w=120&h=120&fit=crop"
+                  src="images/ecodetect-logo.png"
                   alt="EcoDetect Logo"
                   className="project-logo-img"
                 />
@@ -2243,7 +2243,7 @@ const Portfolio = () => {
             <div className="project-content">
               <div className="project-logo">
                 <img
-                  src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=120&h=120&fit=crop"
+                  src="images/toura-logo.png"
                   alt="Toura Logo"
                   className="project-logo-img"
                 />
