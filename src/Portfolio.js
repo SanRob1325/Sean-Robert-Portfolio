@@ -1767,32 +1767,170 @@ const Portfolio = () => {
           }
 
           .profile-container {
-            width: 250px;
-            height: 250px;
+            width: 280px;
+            height: 280px;
             margin: 2rem auto;
+            position: relative;
+          }
+
+          /* Full desktop-like profile effects for mobile */
+          .profile-image-photo {
+            animation: 
+              profile-float-mobile 4s ease-in-out infinite,
+              profile-glow-mobile 3s ease-in-out infinite alternate,
+              profile-pulse-mobile 6s ease-in-out infinite,
+              profile-rotate-mobile 20s linear infinite;
+            transform-origin: center center;
+            box-shadow: 
+              0 0 40px rgba(50, 205, 50, 0.5),
+              0 0 80px rgba(255, 215, 0, 0.3),
+              inset 0 0 40px rgba(255, 255, 255, 0.1);
+            border: 3px solid transparent;
+            background: linear-gradient(135deg, #32cd32, #ffd700, #32cd32, #ffd700) border-box;
+            background-size: 400% 400%;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+          }
+
+          .profile-image-photo:hover {
+            animation-play-state: paused;
+            transform: scale(1.08) rotateY(10deg) rotateX(3deg);
+            box-shadow: 
+              0 0 60px rgba(255, 215, 0, 0.7),
+              0 0 100px rgba(50, 205, 50, 0.5),
+              inset 0 0 60px rgba(255, 255, 255, 0.2);
+          }
+
+          .profile-ring {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #32cd32, #ffd700, #32cd32, #ffd700, #32cd32) border-box;
+            background-size: 400% 400%;
+            animation: 
+              ring-rotate-mobile 8s linear infinite,
+              ring-pulse-mobile 4s ease-in-out infinite,
+              ring-gradient-mobile 6s ease-in-out infinite;
+            z-index: 1;
+          }
+
+          /* Full desktop-like animations adapted for mobile */
+          @keyframes profile-float-mobile {
+            0%, 100% { 
+              transform: translateY(0) rotate(0deg);
+            }
+            25% { 
+              transform: translateY(-12px) rotate(3deg);
+            }
+            50% { 
+              transform: translateY(0) rotate(0deg);
+            }
+            75% { 
+              transform: translateY(12px) rotate(-3deg);
+            }
+          }
+
+          @keyframes profile-glow-mobile {
+            0% { 
+              box-shadow: 
+                0 0 40px rgba(50, 205, 50, 0.5), 
+                0 0 80px rgba(255, 215, 0, 0.3);
+            }
+            100% { 
+              box-shadow: 
+                0 0 60px rgba(255, 215, 0, 0.6), 
+                0 0 100px rgba(50, 205, 50, 0.4);
+            }
+          }
+
+          @keyframes profile-pulse-mobile {
+            0%, 100% { 
+              transform: scale(1);
+            }
+            50% { 
+              transform: scale(1.04);
+            }
+          }
+
+          @keyframes profile-rotate-mobile {
+            0% { 
+              filter: hue-rotate(0deg);
+            }
+            100% { 
+              filter: hue-rotate(360deg);
+            }
+          }
+
+          @keyframes ring-rotate-mobile {
+            from { 
+              transform: rotate(0deg);
+            }
+            to { 
+              transform: rotate(360deg);
+            }
+          }
+
+          @keyframes ring-pulse-mobile {
+            0%, 100% { 
+              transform: rotate(0deg) scale(1);
+              opacity: 0.8;
+            }
+            50% { 
+              transform: rotate(180deg) scale(1.08);
+              opacity: 1;
+            }
+          }
+
+          @keyframes ring-gradient-mobile {
+            0%, 100% { 
+              background-position: 0% 50%;
+            }
+            50% { 
+              background-position: 100% 50%;
+            }
           }
 
           /* Fix timeline for mobile */
+          .timeline {
+            position: relative;
+            margin: 2rem 0;
+            padding-left: 50px; /* Add padding to accommodate dots */
+          }
+
           .timeline-line {
             left: 20px;
             width: 2px;
+            position: absolute;
           }
 
           .timeline-item {
             flex-direction: column !important;
-            margin-left: 50px;
+            margin-left: 0; /* Remove margin since timeline has padding */
             margin-bottom: 3rem;
+            position: relative;
           }
 
           .timeline-content {
             width: 100%;
             padding: 2rem 1.5rem;
+            margin-left: 0;
+            position: relative;
           }
 
           .timeline-dot {
-            left: 20px;
+            left: 20px !important;
+            top: 2rem;
             width: 15px;
             height: 15px;
+            position: absolute;
+            transform: translateX(-50%);
+            z-index: 10;
+            margin-left: -50px; /* Pull it back to align with line */
           }
 
           .cta-buttons {
@@ -1885,9 +2023,7 @@ const Portfolio = () => {
             animation: none;
           }
 
-          .profile-image-photo {
-            animation: profile-float 4s ease-in-out infinite;
-          }
+          /* Remove the old profile animation override */
 
           /* Fix mouse follower on mobile (hide it) */
           .mouse-follower {
