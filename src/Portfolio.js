@@ -300,6 +300,111 @@ const Portfolio = () => {
           }
         }
 
+        /* Floating Geometric Shapes - More Subtle */
+        .floating-shape {
+          position: absolute;
+          width: 30px;
+          height: 30px;
+          background: linear-gradient(45deg, rgba(50, 205, 50, 0.1), rgba(255, 215, 0, 0.1));
+          border-radius: 20%;
+          animation: float-shape-subtle 35s ease-in-out infinite;
+          opacity: 0.3;
+        }
+
+        .floating-shape:nth-child(2n) {
+          border-radius: 50%;
+          background: linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(50, 205, 50, 0.08));
+          animation: float-shape-rotate-subtle 45s linear infinite;
+        }
+
+        @keyframes float-shape-subtle {
+          0%, 100% {
+            transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+            opacity: 0.2;
+          }
+          50% {
+            transform: translateY(-30px) translateX(20px) rotate(180deg) scale(1.1);
+            opacity: 0.4;
+          }
+        }
+
+        @keyframes float-shape-rotate-subtle {
+          0% {
+            transform: rotate(0deg) scale(1);
+            opacity: 0.2;
+          }
+          100% {
+            transform: rotate(360deg) scale(1.1);
+            opacity: 0.3;
+          }
+        }
+
+        /* Pulsing Orbs - Much More Subtle */
+        .pulsing-orb {
+          position: absolute;
+          width: 80px;
+          height: 80px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(255, 215, 0, 0.08) 0%, rgba(50, 205, 50, 0.04) 50%, transparent 100%);
+          animation: orb-pulse-subtle 20s ease-in-out infinite;
+          filter: blur(3px);
+          opacity: 0.6;
+        }
+
+        .pulsing-orb:nth-child(odd) {
+          background: radial-gradient(circle, rgba(50, 205, 50, 0.08) 0%, rgba(255, 215, 0, 0.04) 50%, transparent 100%);
+          animation: orb-pulse-reverse-subtle 25s ease-in-out infinite;
+        }
+
+        @keyframes orb-pulse-subtle {
+          0%, 100% {
+            transform: scale(1);
+            opacity: 0.3;
+          }
+          50% {
+            transform: scale(1.3);
+            opacity: 0.5;
+          }
+        }
+
+        @keyframes orb-pulse-reverse-subtle {
+          0%, 100% {
+            transform: scale(1.2);
+            opacity: 0.2;
+          }
+          50% {
+            transform: scale(0.8);
+            opacity: 0.6;
+          }
+        }
+
+        /* Much More Subtle Ambient Effects */
+        .bg-particles::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: 
+            radial-gradient(circle at 15% 25%, rgba(50, 205, 50, 0.03) 0%, transparent 40%),
+            radial-gradient(circle at 85% 75%, rgba(255, 215, 0, 0.03) 0%, transparent 40%),
+            radial-gradient(circle at 45% 55%, rgba(50, 205, 50, 0.02) 0%, transparent 50%);
+          animation: ambient-glow-subtle 25s ease-in-out infinite;
+          pointer-events: none;
+        }
+
+        @keyframes ambient-glow-subtle {
+          0%, 100% {
+            opacity: 0.4;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 0.7;
+            transform: scale(1.05);
+          }
+        }
+
         /* Header */
         .header {
           position: fixed;
@@ -1582,48 +1687,145 @@ const Portfolio = () => {
 
         /* Responsive Design */
         @media (max-width: 768px) {
+          /* Fix body overflow and prevent horizontal scrolling */
+          body {
+            overflow-x: hidden;
+            position: relative;
+            width: 100%;
+          }
+
+          .portfolio {
+            width: 100%;
+            min-width: 100%;
+            overflow-x: hidden;
+          }
+
+          /* Fix navigation for mobile */
+          .header {
+            padding: 0.8rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            z-index: 1000;
+          }
+
           .nav {
-            flex-direction: column;
-            gap: 1rem;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0 1rem;
+            justify-content: center;
+            max-width: 100%;
+          }
+
+          .nav-link {
+            font-size: 0.9rem;
+            padding: 0.4rem 0.8rem;
+            white-space: nowrap;
+          }
+
+          /* Add proper top padding to prevent header overlap */
+          .hero {
+            padding-top: 80px; /* Adjust based on header height */
+            min-height: 100vh;
+          }
+
+          .section {
+            padding: 4rem 1rem;
+            scroll-margin-top: 80px; /* Offset for fixed header */
           }
 
           .hero-title {
-            font-size: 3rem;
+            font-size: 2.5rem;
+            margin-top: 2rem;
+          }
+
+          .hero-subtitle {
+            font-size: 1rem;
+            white-space: nowrap;
+            text-align: center;
+            width: 0;
+            margin: 0 auto 1rem auto;
+            border-right: 3px solid #ffd700;
+            animation: typewriter-reveal 5s ease-out 1s both;
+            overflow: hidden;
+            max-width: 90vw;
+          }
+
+          .hero-tagline {
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 0 1rem;
           }
 
           .about-content {
             grid-template-columns: 1fr;
             text-align: center;
+            gap: 2rem;
           }
 
+          .profile-container {
+            width: 250px;
+            height: 250px;
+            margin: 2rem auto;
+          }
+
+          /* Fix timeline for mobile */
           .timeline-line {
-            left: 30px;
+            left: 20px;
+            width: 2px;
           }
 
           .timeline-item {
             flex-direction: column !important;
-            margin-left: 60px;
+            margin-left: 50px;
+            margin-bottom: 3rem;
           }
 
           .timeline-content {
             width: 100%;
+            padding: 2rem 1.5rem;
           }
 
           .timeline-dot {
-            left: 30px;
+            left: 20px;
+            width: 15px;
+            height: 15px;
           }
 
           .cta-buttons {
             flex-direction: column;
             align-items: center;
+            gap: 1rem;
+          }
+
+          .btn {
+            width: 200px;
+            text-align: center;
           }
 
           .skills-grid {
             grid-template-columns: 1fr;
+            gap: 2rem;
+          }
+
+          .skill-card {
+            padding: 2rem 1.5rem;
           }
 
           .projects-grid {
             grid-template-columns: 1fr;
+            gap: 2rem;
+          }
+
+          .project-card {
+            margin: 0;
+          }
+
+          .project-content {
+            padding: 2rem 1.5rem;
           }
 
           .contact-grid {
@@ -1641,22 +1843,146 @@ const Portfolio = () => {
 
           .section-title {
             font-size: 2.5rem;
+            margin-bottom: 2rem;
+          }
+
+          /* Fix text sizing for mobile */
+          .about-text {
+            font-size: 1rem;
+            line-height: 1.6;
+          }
+
+          .project-description {
+            font-size: 1rem;
+            line-height: 1.6;
+          }
+
+          /* Reduce animation intensity on mobile */
+          .skill-tag:hover {
+            transform: scale(1.05) translateY(-2px);
+          }
+
+          .contact-item:hover {
+            transform: translateY(-10px) scale(1.02);
+          }
+
+          .project-card:hover {
+            transform: translateY(-10px) scale(1.01);
+          }
+
+          /* Improve touch targets */
+          .nav-link,
+          .btn,
+          .contact-item a {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+          /* Disable some complex animations on mobile for performance */
+          .hero-content {
+            animation: none;
+          }
+
+          .profile-image-photo {
+            animation: profile-float 4s ease-in-out infinite;
+          }
+
+          /* Fix mouse follower on mobile (hide it) */
+          .mouse-follower {
+            display: none;
+          }
+
+          /* Ensure no horizontal overflow */
+          * {
+            max-width: 100%;
+            box-sizing: border-box;
+          }
+
+          /* Fix any potential width issues */
+          .hero-subtitle,
+          .hero-tagline,
+          .about-text,
+          .project-description {
+            max-width: 100%;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+          }
+        }
+
+        /* Additional mobile fixes for very small screens */
+        @media (max-width: 480px) {
+          .nav {
+            gap: 0.3rem;
+          }
+
+          .nav-link {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.6rem;
+          }
+
+          .hero-title {
+            font-size: 2rem;
+          }
+
+          .section-title {
+            font-size: 2rem;
+          }
+
+          .skill-card,
+          .project-content,
+          .timeline-content {
+            padding: 1.5rem 1rem;
+          }
+
+          .contact-item {
+            padding: 1.5rem 0.8rem;
           }
         }
       `}</style>
 
-      {/* Enhanced Animated Background Particles */}
+      {/* Subtle Enhanced Background */}
       <div className="bg-particles">
-        {[...Array(30)].map((_, i) => (
+        {/* Reduced Floating Particles */}
+        {[...Array(15)].map((_, i) => (
           <div
-            key={i}
+            key={`particle-${i}`}
             className="particle"
             style={{
               left: `${Math.random() * 100}%`,
-              width: `${Math.random() * 6 + 2}px`,
-              height: `${Math.random() * 6 + 2}px`,
-              animationDelay: `${Math.random() * 20}s`,
-              animationDuration: `${Math.random() * 15 + 10}s`,
+              width: `${Math.random() * 4 + 1}px`,
+              height: `${Math.random() * 4 + 1}px`,
+              animationDelay: `${Math.random() * 30}s`,
+              animationDuration: `${Math.random() * 20 + 15}s`,
+            }}
+          />
+        ))}
+        
+        {/* Subtle Geometric Shapes */}
+        {[...Array(3)].map((_, i) => (
+          <div
+            key={`shape-${i}`}
+            className="floating-shape"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 15}s`,
+              animationDuration: `${Math.random() * 25 + 20}s`,
+            }}
+          />
+        ))}
+        
+        {/* Minimal Pulsing Orbs */}
+        {[...Array(2)].map((_, i) => (
+          <div
+            key={`orb-${i}`}
+            className="pulsing-orb"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 10}s`,
+              animationDuration: `${Math.random() * 8 + 12}s`,
             }}
           />
         ))}
@@ -1734,7 +2060,7 @@ const Portfolio = () => {
         <div className="about-content">
           <div className="profile-container" ref={imageRef}>
             <img
-              src="/images/sean-profile.jpg"
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face"
               alt="Sean-Robert Ntonya"
               className="profile-image-photo"
             />
@@ -1866,7 +2192,7 @@ const Portfolio = () => {
             <div className="project-content">
               <div className="project-logo">
                 <img
-                  src="/images/ecodetect-logo.png"
+                  src="https://images.unsplash.com/photo-1569163139394-de4e5f43e4e3?w=120&h=120&fit=crop"
                   alt="EcoDetect Logo"
                   className="project-logo-img"
                 />
@@ -1917,7 +2243,7 @@ const Portfolio = () => {
             <div className="project-content">
               <div className="project-logo">
                 <img
-                  src="/images/toura-logo.png"
+                  src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=120&h=120&fit=crop"
                   alt="Toura Logo"
                   className="project-logo-img"
                 />
