@@ -14,23 +14,23 @@ const Portfolio = () => {
     setPrefersReducedMotion(mediaQuery.matches);
 
     const handleScroll = () => {
-      const newScrollY = window.scrollY;
-      setScrollY(newScrollY);
+      const currentScrollY = window.scrollY;
+      setScrollY(currentScrollY);
       
-      // Update header background based on scroll
+      // Update header styling based on scroll
       const header = document.querySelector('.header');
       if (header) {
-        if (newScrollY > 100) {
-          header.style.background = 'rgba(10, 26, 10, 0.98)';
+        if (currentScrollY > 50) {
+          header.classList.add('scrolled');
         } else {
-          header.style.background = 'rgba(10, 26, 10, 0.95)';
+          header.classList.remove('scrolled');
         }
       }
     };
     
     const handleMouseMove = (e) => setMousePos({ x: e.clientX, y: e.clientY });
     
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('mousemove', handleMouseMove);
     
     return () => {
@@ -44,11 +44,11 @@ const Portfolio = () => {
     setCurrentSection(sectionId);
   };
 
-  // intersection observer for active section detection
+  // Enhanced intersection observer for better active section detection
   useEffect(() => {
     const observerOptions = {
-      threshold: 0.3,
-      rootMargin: '-100px 0px -100px 0px'
+      threshold: 0.2, // Reduced threshold for better detection
+      rootMargin: '-80px 0px -50% 0px' // Account for fixed header and better center detection
     };
 
     const observer = new IntersectionObserver((entries) => {
@@ -405,7 +405,7 @@ const Portfolio = () => {
           }
         }
 
-        /* Header */
+        /* Header - Always accompanies the user */
         .header {
           position: fixed;
           top: 0;
@@ -416,6 +416,16 @@ const Portfolio = () => {
           padding: 1rem 0;
           border-bottom: 2px solid rgba(255, 215, 0, 0.3);
           transition: all 0.3s ease;
+          box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Enhanced scroll effect */
+        .header.scrolled {
+          background: rgba(10, 26, 10, 0.98);
+          backdrop-filter: blur(25px);
+          border-bottom: 2px solid rgba(255, 215, 0, 0.5);
+          box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+          padding: 0.8rem 0;
         }
 
         .nav {
@@ -435,14 +445,19 @@ const Portfolio = () => {
           position: relative;
           padding: 0.5rem 1rem;
           transition: all 0.3s ease;
+          cursor: pointer;
+          border-radius: 8px;
         }
 
         .nav-link.active {
           color: #ffd700;
+          background: rgba(255, 215, 0, 0.1);
+          transform: translateY(-2px);
         }
 
         .nav-link.active::before {
           width: 100%;
+          background: linear-gradient(90deg, #32cd32, #ffd700);
         }
 
         .nav-link::before {
@@ -455,6 +470,7 @@ const Portfolio = () => {
           background: linear-gradient(90deg, #32cd32, #ffd700);
           transition: all 0.3s ease;
           transform: translateX(-50%);
+          border-radius: 2px;
         }
 
         .nav-link:hover::before {
@@ -464,6 +480,7 @@ const Portfolio = () => {
         .nav-link:hover {
           color: #ffd700;
           transform: translateY(-2px);
+          background: rgba(255, 215, 0, 0.05);
         }
 
         /* Enhanced 3D Hero Section */
@@ -1700,7 +1717,7 @@ const Portfolio = () => {
             overflow-x: hidden;
           }
 
-          /* Fix navigation for mobile */
+          /* Enhanced mobile header */
           .header {
             padding: 0.8rem 0;
             position: fixed;
@@ -1709,6 +1726,14 @@ const Portfolio = () => {
             right: 0;
             width: 100%;
             z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+          }
+
+          .header.scrolled {
+            padding: 0.6rem 0;
+            background: rgba(10, 26, 10, 0.99);
+            backdrop-filter: blur(30px);
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.6);
           }
 
           .nav {
@@ -1724,6 +1749,17 @@ const Portfolio = () => {
             font-size: 0.9rem;
             padding: 0.4rem 0.8rem;
             white-space: nowrap;
+            border-radius: 6px;
+          }
+
+          .nav-link.active {
+            background: rgba(255, 215, 0, 0.15);
+            transform: translateY(-1px);
+          }
+
+          .nav-link:hover {
+            background: rgba(255, 215, 0, 0.08);
+            transform: translateY(-1px);
           }
 
           /* Add proper top padding to prevent header overlap */
@@ -1734,7 +1770,7 @@ const Portfolio = () => {
 
           .section {
             padding: 4rem 1rem;
-            scroll-margin-top: 80px; /* Offset for fixed header */
+            scroll-margin-top: 100px; /* Increased offset for better navigation */
           }
 
           .hero-title {
@@ -2133,7 +2169,7 @@ const Portfolio = () => {
         }}
       />
 
-      {/* Header */}
+      {/* Header - Always accompanies the user for better navigation */}
       <header className="header">
         <nav className="nav">
           {['home', 'about', 'skills', 'projects', 'experience', 'contact'].map((item) => (
@@ -2196,7 +2232,7 @@ const Portfolio = () => {
         <div className="about-content">
           <div className="profile-container" ref={imageRef}>
             <img
-              src="images/sean-profile.jpg"
+              src="/images/sean-profile.jpg"
               alt="Sean-Robert Ntonya"
               className="profile-image-photo"
             />
@@ -2204,11 +2240,12 @@ const Portfolio = () => {
           </div>
           <div className="about-text">
             <p>
-              I'm a <span className="highlight">Final Year Computing student</span> at The National
-              College of Ireland, on track for first-class honours with a specialisation in{' '}
+              I'm a <span className="highlight">BSc (Hons) Computing graduate</span> with first-class honours from The National
+              College of Ireland, with a specialisation in{' '}
               <span className="highlight">Software Engineering</span>,{' '}
-              <span className="highlight">IoT Engineering</span> and{' '}
-              <span className="highlight">Cloud Technologies</span>.
+              <span className="highlight">IoT Engineering</span>,{' '}
+              <span className="highlight">Cloud Technologies</span>, and {' '}
+              <span className="highlight">AI Engineering</span>.
             </p>
 
             <p>
@@ -2328,7 +2365,7 @@ const Portfolio = () => {
             <div className="project-content">
               <div className="project-logo">
                 <img
-                  src="images/ecodetect-logo.png"
+                  src="/images/ecodetect-logo.png"
                   alt="EcoDetect Logo"
                   className="project-logo-img"
                 />
@@ -2379,7 +2416,7 @@ const Portfolio = () => {
             <div className="project-content">
               <div className="project-logo">
                 <img
-                  src="images/toura-logo.png"
+                  src="/images/toura-logo.png"
                   alt="Toura Logo"
                   className="project-logo-img"
                 />
